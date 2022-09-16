@@ -81,7 +81,7 @@ describe("Liquidity provider withdraw", () => {
 
       const commit_tx = await ProtocolHelper.getAthenaContract()
         .connect(liquidityProvider1)
-        .commitingWithdrawInOneProtocol(0);
+        .committingWithdrawInOneProtocol(0);
 
       await HardhatHelper.setNextBlockTimestamp(14 * 24 * 60 * 60);
 
