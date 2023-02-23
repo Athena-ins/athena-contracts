@@ -3,10 +3,10 @@ import { ethers } from "ethers";
 
 import * as factories from "../typechain";
 
-const toSigHash = (func: string) =>
-  ethers.utils.keccak256(ethers.utils.toUtf8Bytes(func)).slice(0, 10);
+const toHash = (func: string) =>
+  ethers.utils.keccak256(ethers.utils.toUtf8Bytes(func));
 
-const main = async () => {
+const genFnSigs = async () => {
   const fns = Object.values(factories)
     .map((factory) => Object.keys(factory.createInterface().functions))
     .flat();
@@ -14,19 +14,19 @@ const main = async () => {
   let sigs: any = fns.reduce(
     (acc, func) => ({
       ...acc,
-      [func]: toSigHash(func),
+      [func]: toHash(func).slice(0, 10),
     }),
     {}
   );
 
   fs.writeFileSync(
-    "./test/helpers/signatureHashes.json",
+    "./test/registries/signatureHashes.json",
     JSON.stringify(sigs, null, 2)
   );
 
   console.log(
-    `\n=> Generated ${fns.length} signatures in test/helpers/signatureHashes.json\n`
+    `\n=> Generated ${fns.length} signatures in test/registries/signatureHashes.json\n`
   );
 };
 
-main();
+genFnSigs();
