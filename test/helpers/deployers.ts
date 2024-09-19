@@ -33,6 +33,8 @@ import {
   LiquidityManager,
   StrategyManager__factory,
   StrategyManager,
+  StrategyManagerVE__factory,
+  StrategyManagerVE,
   // Rewards
   FarmingRange__factory,
   FarmingRange,
@@ -168,6 +170,13 @@ export async function deployStrategyManager(
   return new StrategyManager__factory(signer).deploy(...args);
 }
 
+export async function deployStrategyManagerVE(
+  signer: Signer,
+  args: Parameters<StrategyManagerVE__factory["deploy"]>,
+): Promise<WithAddress<StrategyManagerVE>> {
+  return new StrategyManagerVE__factory(signer).deploy(...args);
+}
+
 export async function deployFarmingRange(
   signer: Signer,
   args: Parameters<FarmingRange__factory["deploy"]>,
@@ -242,6 +251,10 @@ export type ProtocolConfig = {
   payoutDeductibleRate: BigNumber;
   strategyFeeRate: BigNumber;
   farmingBlockStart: number; // leave 0 for dynamic
+  // For Amphor strategy
+  wstETH?: string;
+  amphrETH?: string;
+  amphrLRT?: string;
 };
 
 export type DeployedProtocolContracts = {
