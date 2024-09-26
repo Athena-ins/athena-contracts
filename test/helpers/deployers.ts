@@ -67,6 +67,8 @@ import {
   IWETH__factory,
   ERC20,
   ERC20__factory,
+  MockToken__factory,
+  MockToken,
 } from "../../typechain/";
 // Types
 import { BigNumber, Wallet, Signer } from "ethers";
@@ -82,6 +84,13 @@ const DAY_SECONDS = 24 * 60 * 60;
 // ================================= //
 
 type WithAddress<T> = T & { address: string };
+
+export async function deployMockToken(
+  signer: Signer,
+  args: Parameters<MockToken__factory["deploy"]>,
+): Promise<WithAddress<MockToken>> {
+  return new MockToken__factory(signer).deploy(...args);
+}
 
 export async function deployPoolMath(
   signer: Signer,
