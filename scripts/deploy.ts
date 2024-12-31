@@ -6,6 +6,7 @@ import {
 } from "../test/helpers/deployers";
 import { deployAllContractsAndInitializeProtocolV0 } from "../test/helpers/deployersV0";
 import { deployAllContractsAndInitializeProtocolVE } from "../test/helpers/deployersVE";
+import { deployAllContractsAndInitializeProtocolMorpho } from "../test/helpers/deployersMorpho";
 import { deployAllContractsAndInitializeProtocolVL } from "../test/helpers/deployersVL";
 import { deployAllContractsAndInitializeProtocolCore } from "../test/helpers/deployersCore";
 import { countdown } from "../test/helpers/miscUtils";
